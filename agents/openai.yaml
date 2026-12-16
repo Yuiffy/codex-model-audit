@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Model Audit"
+  short_description: "Compare same-model accounts with repeatable checks"
+  default_prompt: "Use $codex-model-audit to compare these Codex routes with reproducible checks and minimal token spend."

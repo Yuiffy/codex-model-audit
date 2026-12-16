@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "quality": {
+    "suite": "quality-v1",
+    "instructions": "Answer concisely.",
+    "prompt": "Python 3.12, no tools. Return only a JSON array of 8 answers, no explanations.\n1. Final a: a=[3,1,4,1,5,9,2];a[1:6:2]=a[5:0:-2];a[2:5]=a[-2:0:-2]\n2. Result: f=[lambda j,i=i:j+i+k for i in range(3) for k in range(i+1)]; r=[g(t) for t,g in enumerate(f)] (give r)\n3. Give the input permutation p of 01234 as a string if ''.join(p[i] for i in (3,0,4,1,2))=='24103'\n4. Final b: a=[0,1,2,3,4,5,6,7,8];it=iter(a);b=[(x,next(it,-1)) for x in it if x%3!=1]\n5. Video frame IDs at 24 fps are integers n>=0 with time n/24. Count frames in union of half-open seconds [0.13,1.51),[1.49,2.25),[2.29,2.51).\n6. Pick max total value of nonoverlapping half-open clips (start,end,value) A(0,4,8) B(1,2,5) C(2,5,7) D(4,7,9) E(5,6,4) F(6,9,7) G(7,9,5). Give IDs in time order as one string.\n7. From 'bA-3aB9Z-z05C8ac' keep letters only, casefold, keep LAST occurrence of each letter in original order, then uppercase alternating positions starting with first. Give string.\n8. Lexicographically smallest ordering of ABCDEF where D immediately follows B, F before C, E exactly two positions after A, C before B. Give string.",
+    "cases": [
+      {
+        "id": "slice_assignment",
+        "title": "Chained list slice assignment",
+        "expected": [3, 9, 1, 1, 9, 1, 2]
+      },
+      {
+        "id": "closure_result",
+        "title": "Late binding and default argument capture",
+        "expected": [2, 4, 5, 7, 8, 9]
+      },
+      {
+        "id": "inverse_permutation",
+        "title": "Invert a permutation from indexed output",
+        "expected": "40321"
+      },
+      {
+        "id": "iterator_pairs",
+        "title": "Advance a shared iterator inside a comprehension",
+        "expected": [[0, 1], [2, 3], [5, 6], [8, -1]]
+      },
+      {
+        "id": "frame_union",
+        "title": "Count 24 fps timestamps in half-open intervals",
+        "expected": 56
+      },
+      {
+        "id": "weighted_intervals",
+        "title": "Choose the best non-overlapping half-open clips",
+        "expected": "BCEF"
+      },
+      {
+        "id": "string_pipeline",
+        "title": "Filter, case-fold, deduplicate from the right, and toggle case",
+        "expected": "BzAc"
+      },
+      {
+        "id": "constrained_order",
+        "title": "Find a lexicographically smallest constrained permutation",
+        "expected": "AFECBD"
+      }
+    ]
+  },
+  "audio": {
+    "suite": "audio-digits-v1",
+    "asset": "assets/audio-digits-8259.wav",
+    "sha256": "60ed5067327897df85d91e66e693d98204ec512716758a4d7093d7403975029d",
+    "instructions": "Answer concisely.",
+    "prompt": "Transcribe the spoken digits. Reply with digits only.",
+    "expected_digits": "8259",
+    "provenance": "Digit list '8, 2, 5, 9' synthesized with the en-US Microsoft Zira Desktop voice in Windows SpeechSynthesizer, then transcoded to 16 kHz mono PCM WAV with FFmpeg."
+  }
+}
